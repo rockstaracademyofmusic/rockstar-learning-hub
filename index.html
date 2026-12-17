@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Rockstar Learning Hub · ศูนย์การเรียนดิจิทัล
-  VERSION: V 1.0001
+  VERSION: V 1.0002
   ทุกครั้งที่อัปเดต ให้เพิ่มเลขใน APP_VERSION ด้านล่าง (V 1.0001 → V 1.0002 → ...)
 -->
 <html lang="th">
@@ -9,17 +9,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rockstar Learning Hub · ศูนย์การเรียนดิจิทัล</title>
-<meta name="description" content="ศูนย์การเรียนดิจิทัลของสถาบันดนตรี Rockstar รวมห้องเรียนระนาดเอก กลองชุด เกมดนตรี และหุ่นยนต์ไว้ในที่เดียว">
+<meta name="description" content="ศูนย์การเรียนดิจิทัลของสถาบันดนตรี Rockstar รวมห้องเรียนคีย์บอร์ด กลองชุด เปียโน ระนาดเอก และหุ่นยนต์ไว้ในที่เดียว">
 <meta name="theme-color" content="#1b1446">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Rockstar Hub">
 <meta property="og:title" content="Rockstar Learning Hub · ศูนย์การเรียนดิจิทัล">
-<meta property="og:description" content="ฝึกได้ทุกที่ ไม่ใช่แค่ในห้องเรียน — ระนาดเอก · กลองชุด · เกมดนตรี · หุ่นยนต์">
+<meta property="og:description" content="ฝึกได้ทุกที่ ไม่ใช่แค่ในห้องเรียน — Smart Music · กลองชุด · Smart Piano · ดนตรีไทย · หุ่นยนต์">
 <meta property="og:image" content="logo.png">
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +93,7 @@
   .chip.on{background:linear-gradient(90deg,var(--gold),var(--orange));color:#2a1240;border-color:transparent;font-weight:500}
   .chip.on b{color:#2a1240}
   .card.hide{display:none}
+  .card.wide{grid-column:1/-1}
   .card.pop{animation:pop .35s ease}
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
 
@@ -143,6 +144,7 @@
   @media (hover:hover){.card:hover .btn .arr{transform:translateX(3px)}}
 
   /* themes */
+  .t-smart{--c-bg:linear-gradient(150deg,#9b4dff,#6a2bd9 55%,#3a1c8f);--c-shadow:#8a3dff;--c-btn:#6a2bd9;--c-btn-shadow:#ff8fb3}
   .t-ranat{--c-bg:linear-gradient(150deg,#c0392b,#8e1b3a 55%,#5c0f2e);--c-shadow:#c0392b;--c-btn:#a3192f;--c-btn-shadow:#f2c14e}
   .t-drum {--c-bg:linear-gradient(150deg,#ff8a2b,#e9467a 60%,#8a2be2);--c-shadow:#ff6a3d;--c-btn:#e0457a;--c-btn-shadow:#ffb36b}
   .t-music{--c-bg:linear-gradient(150deg,#2bb3ff,#3a7bd5 55%,#2f9e57);--c-shadow:#2b9bff;--c-btn:#2a6fd1;--c-btn-shadow:#ffd23f}
@@ -181,7 +183,10 @@
     .grid{grid-template-columns:repeat(2,1fr)}
   }
   @media (min-width:1000px){
-    .grid{grid-template-columns:repeat(4,1fr)}
+    .grid{grid-template-columns:repeat(6,1fr)}
+    .grid .card{grid-column:span 2}
+    .grid .card.wide3{grid-column:span 3}
+    .grid .card.wide6{grid-column:1/-1}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -195,7 +200,7 @@
 
 <main class="wrap">
   <header class="hero">
-    <img class="logo" src="logo.png" alt="โลโก้สถาบันดนตรี Rockstar ครูอ๋อง">
+    <img class="logo" src="logo.png" alt="โลโก้ Rockstar Academy of Music">
     <div>
       <h1 class="brand"><span class="r">Rockstar</span> <span class="h">Learning Hub</span></h1>
       <div class="sub">ศูนย์การเรียนดิจิทัล</div>
@@ -204,13 +209,136 @@
   </header>
 
   <nav class="chips" aria-label="เลือกหมวดวิชา">
-    <button class="chip on" data-f="all">✨ ทั้งหมด <b>4</b></button>
-    <button class="chip" data-f="music">🎵 ดนตรี <b>3</b></button>
+    <button class="chip on" data-f="all">✨ ทั้งหมด <b>5</b></button>
+    <button class="chip" data-f="music">🎵 ดนตรี <b>4</b></button>
     <button class="chip" data-f="robot">🤖 หุ่นยนต์ <b>1</b></button>
   </nav>
 
   <section class="cat" id="courses">
     <div class="grid" id="grid">
+
+      <!-- Smart Music -->
+      <a class="card t-smart" data-cat="music" href="https://rockstaracademyofmusic.github.io/rockstar.smart.music/">
+        <div class="art">
+          <i class="bubble" style="width:160px;height:160px;left:-50px;top:-60px"></i>
+          <i class="bubble" style="width:56px;height:56px;right:22px;bottom:12px"></i>
+          <span class="badge">🎵 คีย์บอร์ด</span>
+          <svg viewBox="0 0 200 130" aria-hidden="true">
+            <!-- staff -->
+            <g stroke="rgba(255,255,255,.55)" stroke-width="1.5">
+              <line x1="20" y1="12" x2="180" y2="12"/><line x1="20" y1="20" x2="180" y2="20"/>
+              <line x1="20" y1="28" x2="180" y2="28"/><line x1="20" y1="36" x2="180" y2="36"/><line x1="20" y1="44" x2="180" y2="44"/>
+            </g>
+            <g fill="#ffd23f">
+              <ellipse cx="60" cy="40" rx="6" ry="4.5" transform="rotate(-20 60 40)"/><rect x="64.5" y="14" width="2.4" height="26"/>
+              <ellipse cx="95" cy="32" rx="6" ry="4.5" transform="rotate(-20 95 32)"/><rect x="99.5" y="6" width="2.4" height="26"/>
+              <ellipse cx="130" cy="24" rx="6" ry="4.5" transform="rotate(-20 130 24)"/><rect x="134.5" y="-2" width="2.4" height="26"/>
+            </g>
+            <path d="M30 6 c-8 10 8 18 0 28 c-6 8 6 14 2 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- melodion tube -->
+            <path d="M36 96 C 14 96, 14 70, 34 66" stroke="#e8e8f5" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="26" y="60" width="14" height="10" rx="4" fill="#ff8fb3"/>
+            <!-- melodion body -->
+            <rect x="36" y="70" width="150" height="52" rx="14" fill="#ff4f8b"/>
+            <rect x="36" y="70" width="150" height="14" rx="7" fill="#ff7aa8"/>
+            <g fill="#fff">
+              <rect x="46" y="86" width="15" height="30" rx="2"/><rect x="63" y="86" width="15" height="30" rx="2"/>
+              <rect x="80" y="86" width="15" height="30" rx="2" fill="#ffe36b"/><rect x="97" y="86" width="15" height="30" rx="2"/>
+              <rect x="114" y="86" width="15" height="30" rx="2"/><rect x="131" y="86" width="15" height="30" rx="2"/>
+              <rect x="148" y="86" width="15" height="30" rx="2"/><rect x="165" y="86" width="13" height="30" rx="2"/>
+            </g>
+            <g fill="#2a1240">
+              <rect x="57" y="86" width="9" height="17" rx="2"/><rect x="74" y="86" width="9" height="17" rx="2"/>
+              <rect x="108" y="86" width="9" height="17" rx="2"/><rect x="125" y="86" width="9" height="17" rx="2"/><rect x="142" y="86" width="9" height="17" rx="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Rockstar Smart Music<small>Keyboard · Melodion</small></h3>
+          <p>ฝึกเล่นคีย์บอร์ดและเมโลเดียนตามโน้ตบนจอ เลือกเพลงได้ และปรับความเร็วให้พอดีกับมือ</p>
+          <div class="feats"><span>🎼 ดูโน้ต</span><span>⏱ ปรับความเร็ว</span><span>🎵 เลือกเพลง</span></div>
+          <div class="go"><span class="btn">เริ่มเรียน<span class="arr">➜</span></span></div>
+        </div>
+      </a>
+
+      <!-- Drums -->
+      <a class="card t-drum" data-cat="music" href="https://rockstaracademyofmusic.github.io/drumbykruaong/">
+        <div class="art">
+          <i class="bubble" style="width:150px;height:150px;left:-40px;top:-40px"></i>
+          <i class="bubble" style="width:60px;height:60px;right:20px;bottom:14px"></i>
+          <span class="badge">🎵 กลองชุด</span>
+          <svg viewBox="0 0 200 130" aria-hidden="true">
+            <!-- cymbals -->
+            <rect x="30" y="22" width="3" height="80" fill="#cfd6e0"/>
+            <ellipse cx="31.5" cy="24" rx="26" ry="6" fill="#ffd23f"/><ellipse cx="31.5" cy="22" rx="4" ry="2" fill="#b8860b"/>
+            <rect x="168" y="30" width="3" height="72" fill="#cfd6e0"/>
+            <ellipse cx="169.5" cy="32" rx="22" ry="5" fill="#ffd23f"/>
+            <!-- toms -->
+            <rect x="62" y="36" width="34" height="24" rx="5" fill="#fff"/><ellipse cx="79" cy="36" rx="17" ry="5" fill="#ffe7f0"/>
+            <rect x="104" y="36" width="34" height="24" rx="5" fill="#fff"/><ellipse cx="121" cy="36" rx="17" ry="5" fill="#ffe7f0"/>
+            <!-- bass drum -->
+            <circle cx="100" cy="88" r="34" fill="#fff"/>
+            <circle cx="100" cy="88" r="27" fill="#2b1055"/>
+            <path d="M100 70 l5.3 10.8 11.9 1.7 -8.6 8.4 2 11.9 -10.6-5.6 -10.6 5.6 2-11.9 -8.6-8.4 11.9-1.7z" fill="#ffd23f"/>
+            <!-- snare -->
+            <rect x="42" y="84" width="34" height="18" rx="4" fill="#fff"/><ellipse cx="59" cy="84" rx="17" ry="4.5" fill="#ffe7f0"/>
+            <path d="M44 88 L74 98 M44 98 L74 88" stroke="#e9467a" stroke-width="1.5"/>
+            <!-- sticks -->
+            <rect x="120" y="4" width="4" height="50" rx="2" fill="#f5deb3" transform="rotate(30 122 29)"/>
+            <rect x="136" y="6" width="4" height="50" rx="2" fill="#f5deb3" transform="rotate(48 138 31)"/>
+            <!-- legs -->
+            <path d="M74 120 l8 -10 M126 120 l-8 -10" stroke="#cfd6e0" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Drum by Kru Aong<small>Rockstar Studio · กลองชุดกับครูอ๋อง</small></h3>
+          <p>ห้องเรียนกลองชุดแบบโต้ตอบ มีเมโทรนอม เขียนโน้ตกลอง และแบ็กกิ้งแทร็กให้ตีตาม</p>
+          <div class="feats"><span>🥁 โน้ตกลอง</span><span>⏱ เมโทรนอม</span><span>🎧 แบ็กกิ้งแทร็ก</span></div>
+          <div class="go"><span class="btn">เริ่มเรียน<span class="arr">➜</span></span></div>
+        </div>
+      </a>
+
+      <!-- Smart Piano -->
+      <a class="card t-music" data-cat="music" href="https://rockstaracademyofmusic.github.io/Rockstar-smart-piano/">
+        <div class="art">
+          <i class="bubble" style="width:170px;height:170px;right:-50px;bottom:-60px"></i>
+          <i class="bubble" style="width:50px;height:50px;left:24px;top:20px"></i>
+          <span class="badge">🎵 เกมเปียโน</span>
+          <svg viewBox="0 0 200 130" aria-hidden="true">
+            <!-- sun / star -->
+            <path d="M160 10 l6 12 13 2 -9.5 9 2.3 13 -11.8-6.2 -11.8 6.2 2.3-13 -9.5-9 13-2z" fill="#ffd23f"/>
+            <!-- notes -->
+            <g fill="#fff">
+              <ellipse cx="38" cy="38" rx="8" ry="6" transform="rotate(-20 38 38)"/><rect x="44" y="8" width="3" height="30"/>
+              <path d="M47 8 q12 4 10 16 q-2-8 -10-8z"/>
+              <ellipse cx="78" cy="30" rx="7" ry="5" transform="rotate(-20 78 30)"/><ellipse cx="102" cy="24" rx="7" ry="5" transform="rotate(-20 102 24)"/>
+              <rect x="83" y="4" width="3" height="26"/><rect x="107" y="-2" width="3" height="26"/>
+              <path d="M83 4 L110 -2 L110 4 L83 10z"/>
+            </g>
+            <!-- keyboard -->
+            <rect x="14" y="58" width="172" height="62" rx="10" fill="#1f2a44"/>
+            <rect x="22" y="66" width="156" height="10" rx="3" fill="#2f9e57"/>
+            <circle cx="30" cy="71" r="2.5" fill="#ffd23f"/><circle cx="40" cy="71" r="2.5" fill="#ff7a2f"/><circle cx="50" cy="71" r="2.5" fill="#ff4f8b"/>
+            <g fill="#fff">
+              <rect x="22" y="80" width="18" height="34" rx="2"/><rect x="42" y="80" width="18" height="34" rx="2"/>
+              <rect x="62" y="80" width="18" height="34" rx="2"/><rect x="82" y="80" width="18" height="34" rx="2" fill="#ffe36b"/>
+              <rect x="102" y="80" width="18" height="34" rx="2"/><rect x="122" y="80" width="18" height="34" rx="2"/>
+              <rect x="142" y="80" width="18" height="34" rx="2"/><rect x="162" y="80" width="16" height="34" rx="2"/>
+            </g>
+            <g fill="#1f2a44">
+              <rect x="34" y="80" width="11" height="20" rx="2"/><rect x="54" y="80" width="11" height="20" rx="2"/>
+              <rect x="94" y="80" width="11" height="20" rx="2"/><rect x="114" y="80" width="11" height="20" rx="2"/><rect x="134" y="80" width="11" height="20" rx="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Rockstar Smart Piano<small>Music Game · เล่นเกม ฝึกเปียโน</small></h3>
+          <p>เกมฝึกดนตรีกับเพื่อนนักดนตรีสัตว์ เก็บความก้าวหน้าไว้ในบัญชีของตัวเอง</p>
+          <div class="feats"><span>🎮 เกมดนตรี</span><span>🎹 คีย์บอร์ด</span><span>⭐ สะสมผลงาน</span></div>
+          <div class="need">🔑 <span>ต้องเข้าสู่ระบบ หรือสมัครสมาชิกก่อนเล่น</span></div>
+          <div class="go"><span class="btn">เข้าสู่เกม<span class="arr">➜</span></span></div>
+        </div>
+      </a>
 
       <!-- Ranat Ek -->
       <a class="card t-ranat" data-cat="music" href="https://rockstaracademyofmusic.github.io/thai-instrument/">
@@ -252,86 +380,6 @@
           <div class="go"><span class="btn">เริ่มเรียน<span class="arr">➜</span></span></div>
         </div>
       </a>
-
-      <!-- Drums -->
-      <a class="card t-drum" data-cat="music" href="https://rockstaracademyofmusic.github.io/drumbykruaong/">
-        <div class="art">
-          <i class="bubble" style="width:150px;height:150px;left:-40px;top:-40px"></i>
-          <i class="bubble" style="width:60px;height:60px;right:20px;bottom:14px"></i>
-          <span class="badge">🎵 กลองชุด</span>
-          <svg viewBox="0 0 200 130" aria-hidden="true">
-            <!-- cymbals -->
-            <rect x="30" y="22" width="3" height="80" fill="#cfd6e0"/>
-            <ellipse cx="31.5" cy="24" rx="26" ry="6" fill="#ffd23f"/><ellipse cx="31.5" cy="22" rx="4" ry="2" fill="#b8860b"/>
-            <rect x="168" y="30" width="3" height="72" fill="#cfd6e0"/>
-            <ellipse cx="169.5" cy="32" rx="22" ry="5" fill="#ffd23f"/>
-            <!-- toms -->
-            <rect x="62" y="36" width="34" height="24" rx="5" fill="#fff"/><ellipse cx="79" cy="36" rx="17" ry="5" fill="#ffe7f0"/>
-            <rect x="104" y="36" width="34" height="24" rx="5" fill="#fff"/><ellipse cx="121" cy="36" rx="17" ry="5" fill="#ffe7f0"/>
-            <!-- bass drum -->
-            <circle cx="100" cy="88" r="34" fill="#fff"/>
-            <circle cx="100" cy="88" r="27" fill="#2b1055"/>
-            <path d="M100 70 l5.3 10.8 11.9 1.7 -8.6 8.4 2 11.9 -10.6-5.6 -10.6 5.6 2-11.9 -8.6-8.4 11.9-1.7z" fill="#ffd23f"/>
-            <!-- snare -->
-            <rect x="42" y="84" width="34" height="18" rx="4" fill="#fff"/><ellipse cx="59" cy="84" rx="17" ry="4.5" fill="#ffe7f0"/>
-            <path d="M44 88 L74 98 M44 98 L74 88" stroke="#e9467a" stroke-width="1.5"/>
-            <!-- sticks -->
-            <rect x="120" y="4" width="4" height="50" rx="2" fill="#f5deb3" transform="rotate(30 122 29)"/>
-            <rect x="136" y="6" width="4" height="50" rx="2" fill="#f5deb3" transform="rotate(48 138 31)"/>
-            <!-- legs -->
-            <path d="M74 120 l8 -10 M126 120 l-8 -10" stroke="#cfd6e0" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="body">
-          <h3>Rockstar Studio<small>กลองชุด by ครูอ๋อง</small></h3>
-          <p>ห้องเรียนกลองชุดแบบโต้ตอบ มีเมโทรนอม เขียนโน้ตกลอง และแบ็กกิ้งแทร็กให้ตีตาม</p>
-          <div class="feats"><span>🥁 โน้ตกลอง</span><span>⏱ เมโทรนอม</span><span>🎧 แบ็กกิ้งแทร็ก</span></div>
-          <div class="go"><span class="btn">เริ่มเรียน<span class="arr">➜</span></span></div>
-        </div>
-      </a>
-
-      <!-- Smart Music -->
-      <a class="card t-music" data-cat="music" href="https://rockstaracademyofmusic.github.io/Rockstar-smart-piano/">
-        <div class="art">
-          <i class="bubble" style="width:170px;height:170px;right:-50px;bottom:-60px"></i>
-          <i class="bubble" style="width:50px;height:50px;left:24px;top:20px"></i>
-          <span class="badge">🎵 เกมดนตรี</span>
-          <svg viewBox="0 0 200 130" aria-hidden="true">
-            <!-- sun / star -->
-            <path d="M160 10 l6 12 13 2 -9.5 9 2.3 13 -11.8-6.2 -11.8 6.2 2.3-13 -9.5-9 13-2z" fill="#ffd23f"/>
-            <!-- notes -->
-            <g fill="#fff">
-              <ellipse cx="38" cy="38" rx="8" ry="6" transform="rotate(-20 38 38)"/><rect x="44" y="8" width="3" height="30"/>
-              <path d="M47 8 q12 4 10 16 q-2-8 -10-8z"/>
-              <ellipse cx="78" cy="30" rx="7" ry="5" transform="rotate(-20 78 30)"/><ellipse cx="102" cy="24" rx="7" ry="5" transform="rotate(-20 102 24)"/>
-              <rect x="83" y="4" width="3" height="26"/><rect x="107" y="-2" width="3" height="26"/>
-              <path d="M83 4 L110 -2 L110 4 L83 10z"/>
-            </g>
-            <!-- keyboard -->
-            <rect x="14" y="58" width="172" height="62" rx="10" fill="#1f2a44"/>
-            <rect x="22" y="66" width="156" height="10" rx="3" fill="#2f9e57"/>
-            <circle cx="30" cy="71" r="2.5" fill="#ffd23f"/><circle cx="40" cy="71" r="2.5" fill="#ff7a2f"/><circle cx="50" cy="71" r="2.5" fill="#ff4f8b"/>
-            <g fill="#fff">
-              <rect x="22" y="80" width="18" height="34" rx="2"/><rect x="42" y="80" width="18" height="34" rx="2"/>
-              <rect x="62" y="80" width="18" height="34" rx="2"/><rect x="82" y="80" width="18" height="34" rx="2" fill="#ffe36b"/>
-              <rect x="102" y="80" width="18" height="34" rx="2"/><rect x="122" y="80" width="18" height="34" rx="2"/>
-              <rect x="142" y="80" width="18" height="34" rx="2"/><rect x="162" y="80" width="16" height="34" rx="2"/>
-            </g>
-            <g fill="#1f2a44">
-              <rect x="34" y="80" width="11" height="20" rx="2"/><rect x="54" y="80" width="11" height="20" rx="2"/>
-              <rect x="94" y="80" width="11" height="20" rx="2"/><rect x="114" y="80" width="11" height="20" rx="2"/><rect x="134" y="80" width="11" height="20" rx="2"/>
-            </g>
-          </svg>
-        </div>
-        <div class="body">
-          <h3>Rockstar Smart Music<small>Music Game · เล่นเกม ฝึกดนตรี</small></h3>
-          <p>เกมฝึกดนตรีกับเพื่อนนักดนตรีสัตว์ เก็บความก้าวหน้าไว้ในบัญชีของตัวเอง</p>
-          <div class="feats"><span>🎮 เกมดนตรี</span><span>🎹 คีย์บอร์ด</span><span>⭐ สะสมผลงาน</span></div>
-          <div class="need">🔑 <span>ต้องเข้าสู่ระบบ หรือสมัครสมาชิกก่อนเล่น</span></div>
-          <div class="go"><span class="btn">เข้าสู่เกม<span class="arr">➜</span></span></div>
-        </div>
-      </a>
-
 
       <a class="card t-robot" data-cat="robot" href="https://rockstaracademyofmusic.github.io/spacerobots/">
         <div class="art">
@@ -378,7 +426,7 @@
   <div class="tip">📲 <b>เคล็ดลับ:</b> กด “แชร์” แล้วเลือก “เพิ่มลงในหน้าจอโฮม” เพื่อเปิด Learning Hub ได้เหมือนแอป</div>
 
   <footer>
-    <div>สถาบันดนตรี Rockstar · ครูอ๋อง</div>
+    <div>Rockstar Academy of Music · สถาบันดนตรี Rockstar</div>
     <div>ดนตรี · หุ่นยนต์ · ความคิดสร้างสรรค์</div>
     <span class="ver" id="ver"></span>
   </footer>
@@ -386,7 +434,7 @@
 
 <script>
   /* ====== VERSION — เพิ่มทีละ 1 ทุกครั้งที่อัปเดต ====== */
-  const APP_VERSION = "V 1.0001";
+  const APP_VERSION = "V 1.0002";
   document.getElementById("ver").textContent = APP_VERSION;
 
   /* category filter */
@@ -401,6 +449,19 @@
       });
     });
   });
+
+  /* layout helper: odd last card spans the row (2 cols); 5 cards → 3 + 2 on wide screens */
+  function arrange(){
+    const vis=[...document.querySelectorAll(".card[data-cat]")].filter(c=>!c.classList.contains("hide"));
+    vis.forEach(c=>c.classList.remove("wide","wide3","wide6"));
+    const n=vis.length, last=vis[n-1];
+    if(n%2===1) last.classList.add("wide");            /* 2 คอลัมน์: ใบสุดท้ายเต็มแถว */
+    const r=n%3;                                         /* จอกว้าง 3 คอลัมน์ */
+    if(r===2){vis[n-1].classList.add("wide3");vis[n-2].classList.add("wide3");}
+    if(r===1) last.classList.add(n===1?"wide3":"wide6");
+  }
+  arrange();
+  document.querySelectorAll(".chip[data-f]").forEach(b=>b.addEventListener("click",arrange));
 
   /* floating notes */
   (function(){
