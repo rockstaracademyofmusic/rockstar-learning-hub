@@ -1,0 +1,12 @@
+{
+  "name": "Rockstar Learning Hub · ศูนย์การเรียนดิจิทัล",
+  "short_name": "Rockstar Hub",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b1446",
+  "theme_color": "#1b1446",
+  "icons": [
+    { "src": "logo.png", "sizes": "240x240", "type": "image/png", "purpose": "any" }
+  ]
+}
