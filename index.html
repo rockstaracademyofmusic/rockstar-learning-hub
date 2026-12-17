@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Rockstar Learning Hub · ศูนย์การเรียนดิจิทัล
-  VERSION: V 1.0003
+  VERSION: V 1.0004
   ทุกครั้งที่อัปเดต ให้เพิ่มเลขใน APP_VERSION ด้านล่าง (V 1.0001 → V 1.0002 → ...)
 -->
 <html lang="th">
@@ -93,7 +93,6 @@
   .chip.on{background:linear-gradient(90deg,var(--gold),var(--orange));color:#2a1240;border-color:transparent;font-weight:500}
   .chip.on b{color:#2a1240}
   .card.hide{display:none}
-  .card.wide{grid-column:1/-1}
   .card.pop{animation:pop .35s ease}
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
 
@@ -104,7 +103,8 @@
     background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
   .cat-h h2{font-family:'Mitr',sans-serif;font-weight:500;font-size:20px;line-height:1.2}
   .cat-h small{display:block;font-family:'Prompt';font-weight:300;font-size:13px;color:var(--ink-dim)}
-  .grid{display:grid;gap:16px;grid-template-columns:1fr}
+  .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;--cols:1}
+  .grid > .card{flex:0 0 calc((100% - (var(--cols) - 1) * 16px) / var(--cols));max-width:calc((100% - (var(--cols) - 1) * 16px) / var(--cols))}
 
   /* ---------- cards ---------- */
   .card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;
@@ -152,6 +152,7 @@
 
   /* ---------- footer ---------- */
   footer{margin-top:30px;text-align:center;color:var(--ink-dim);font-size:13px;line-height:1.7}
+  footer .foot-brand{font-family:'Mitr',sans-serif;font-weight:500;font-size:15px;letter-spacing:.6px;color:rgba(255,255,255,.85)}
   footer .ver{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;
     font-family:'Mitr',sans-serif;letter-spacing:.5px;color:#fff;
     background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
@@ -169,7 +170,7 @@
     .sub{margin-top:2px;font-size:16px}.tag{margin:2px 0 0;max-width:none;font-size:13px}
     .chips{margin-top:8px}
     section.cat{margin-top:14px}
-    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .grid{--cols:2}
     .art{height:104px}
     .art svg{height:88px}
     .body{padding:2px 16px 14px}
@@ -180,13 +181,10 @@
   }
   /* bigger phones / small tablets */
   @media (min-width:640px){
-    .grid{grid-template-columns:repeat(2,1fr)}
+    .grid{--cols:2}
   }
   @media (min-width:1000px){
-    .grid{grid-template-columns:repeat(6,1fr)}
-    .grid .card{grid-column:span 2}
-    .grid .card.wide3{grid-column:span 3}
-    .grid .card.wide6{grid-column:1/-1}
+    .grid{--cols:3}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -208,21 +206,16 @@
     </div>
   </header>
 
-  <nav class="chips" aria-label="เลือกหมวดวิชา">
-    <button class="chip on" data-f="all">✨ ทั้งหมด <b>5</b></button>
-    <button class="chip" data-f="music">🎵 ดนตรี <b>4</b></button>
-    <button class="chip" data-f="robot">🤖 หุ่นยนต์ <b>1</b></button>
-  </nav>
 
   <section class="cat" id="courses">
     <div class="grid" id="grid">
 
       <!-- Smart Music -->
-      <a class="card t-smart" data-cat="music" href="https://rockstaracademyofmusic.github.io/rockstar.smart.music/">
+      <a class="card t-smart" href="https://rockstaracademyofmusic.github.io/rockstar.smart.music/">
         <div class="art">
           <i class="bubble" style="width:160px;height:160px;left:-50px;top:-60px"></i>
           <i class="bubble" style="width:56px;height:56px;right:22px;bottom:12px"></i>
-          <span class="badge">🎵 คีย์บอร์ด</span>
+          <span class="badge">🎹 คีย์บอร์ด</span>
           <svg viewBox="0 0 200 130" aria-hidden="true">
             <!-- staff -->
             <g stroke="rgba(255,255,255,.55)" stroke-width="1.5">
@@ -262,11 +255,11 @@
       </a>
 
       <!-- Drums -->
-      <a class="card t-drum" data-cat="music" href="https://rockstaracademyofmusic.github.io/drumbykruaong/">
+      <a class="card t-drum" href="https://rockstaracademyofmusic.github.io/drumbykruaong/">
         <div class="art">
           <i class="bubble" style="width:150px;height:150px;left:-40px;top:-40px"></i>
           <i class="bubble" style="width:60px;height:60px;right:20px;bottom:14px"></i>
-          <span class="badge">🎵 กลองชุด</span>
+          <span class="badge">🥁 กลองชุด</span>
           <svg viewBox="0 0 200 130" aria-hidden="true">
             <!-- cymbals -->
             <rect x="30" y="22" width="3" height="80" fill="#cfd6e0"/>
@@ -299,11 +292,11 @@
       </a>
 
       <!-- Smart Piano -->
-      <a class="card t-music" data-cat="music" href="https://rockstaracademyofmusic.github.io/Rockstar-smart-piano/">
+      <a class="card t-music" href="https://rockstaracademyofmusic.github.io/Rockstar-smart-piano/">
         <div class="art">
           <i class="bubble" style="width:170px;height:170px;right:-50px;bottom:-60px"></i>
           <i class="bubble" style="width:50px;height:50px;left:24px;top:20px"></i>
-          <span class="badge">🎵 เกมเปียโน</span>
+          <span class="badge">🎮 เกมเปียโน</span>
           <svg viewBox="0 0 200 130" aria-hidden="true">
             <!-- sun / star -->
             <path d="M160 10 l6 12 13 2 -9.5 9 2.3 13 -11.8-6.2 -11.8 6.2 2.3-13 -9.5-9 13-2z" fill="#ffd23f"/>
@@ -341,11 +334,11 @@
       </a>
 
       <!-- Ranat Ek -->
-      <a class="card t-ranat" data-cat="music" href="https://rockstaracademyofmusic.github.io/thai-instrument/">
+      <a class="card t-ranat" href="https://rockstaracademyofmusic.github.io/thai-instrument/">
         <div class="art">
           <i class="bubble" style="width:160px;height:160px;right:-40px;top:-50px"></i>
           <i class="bubble" style="width:70px;height:70px;left:14px;bottom:8px"></i>
-          <span class="badge">🎵 ดนตรีไทย</span>
+          <span class="badge">🇹🇭 ดนตรีไทย</span>
           <svg viewBox="0 0 200 130" aria-hidden="true">
             <!-- mallets -->
             <g transform="rotate(-28 60 30)"><rect x="56" y="0" width="5" height="62" rx="2" fill="#7a3b12"/><circle cx="58.5" cy="64" r="9" fill="#2b2b2b"/></g>
@@ -381,7 +374,7 @@
         </div>
       </a>
 
-      <a class="card t-robot" data-cat="robot" href="https://rockstaracademyofmusic.github.io/spacerobots/">
+      <a class="card t-robot" href="https://rockstaracademyofmusic.github.io/spacerobots/">
         <div class="art">
           <i class="bubble" style="width:150px;height:150px;left:-30px;bottom:-60px"></i>
           <i class="bubble" style="width:40px;height:40px;right:30px;top:18px"></i>
@@ -423,45 +416,17 @@
     </div>
   </section>
 
-  <div class="tip">📲 <b>เคล็ดลับ:</b> กด “แชร์” แล้วเลือก “เพิ่มลงในหน้าจอโฮม” เพื่อเปิด Learning Hub ได้เหมือนแอป</div>
-
   <footer>
-    <div>Rockstar Academy of Music · สถาบันดนตรี Rockstar</div>
-    <div>ดนตรี · หุ่นยนต์ · ความคิดสร้างสรรค์</div>
+    <div class="foot-brand">Rockstar Academy of Music</div>
+    <div class="foot-brand">SPACE ROBOTS</div>
     <span class="ver" id="ver"></span>
   </footer>
 </main>
 
 <script>
   /* ====== VERSION — เพิ่มทีละ 1 ทุกครั้งที่อัปเดต ====== */
-  const APP_VERSION = "V 1.0003";
+  const APP_VERSION = "V 1.0004";
   document.getElementById("ver").textContent = APP_VERSION;
-
-  /* category filter */
-  document.querySelectorAll(".chip[data-f]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const f=btn.dataset.f;
-      document.querySelectorAll(".chip[data-f]").forEach(b=>b.classList.toggle("on",b===btn));
-      document.querySelectorAll(".card[data-cat]").forEach(c=>{
-        const show = f==="all" || c.dataset.cat===f;
-        c.classList.toggle("hide",!show);
-        if(show){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");}
-      });
-    });
-  });
-
-  /* layout helper: odd last card spans the row (2 cols); 5 cards → 3 + 2 on wide screens */
-  function arrange(){
-    const vis=[...document.querySelectorAll(".card[data-cat]")].filter(c=>!c.classList.contains("hide"));
-    vis.forEach(c=>c.classList.remove("wide","wide3","wide6"));
-    const n=vis.length, last=vis[n-1];
-    if(n%2===1) last.classList.add("wide");            /* 2 คอลัมน์: ใบสุดท้ายเต็มแถว */
-    const r=n%3;                                         /* จอกว้าง 3 คอลัมน์ */
-    if(r===2){vis[n-1].classList.add("wide3");vis[n-2].classList.add("wide3");}
-    if(r===1) last.classList.add(n===1?"wide3":"wide6");
-  }
-  arrange();
-  document.querySelectorAll(".chip[data-f]").forEach(b=>b.addEventListener("click",arrange));
 
   /* floating notes */
   (function(){
